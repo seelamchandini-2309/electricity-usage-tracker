@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted">Units this month</div><div class="fs-2">{{ units }} kWh</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted">Estimated bill this month</div><div class="fs-2">₹ {{ bill }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted">Appliances</div><div class="fs-2">{{ appliance_count }}</div></div></div></div>
+</div>
+<div class="card"><div class="card-body">
+  <h5>Monthly usage (kWh)</h5>
+  {% if labels %}<canvas id="chart" height="90"></canvas>
+  {% else %}<p class="text-muted mb-0">No usage yet. Add an appliance, then add a usage log.</p>{% endif %}
+</div></div>
+{{ labels|json_script:"labels" }}
+{{ values|json_script:"values" }}
+{% endblock %}
+{% block scripts %}
+{% if labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById("chart"), {
+  type: "bar",
+  data: {labels: JSON.parse(document.getElementById("labels").textContent),
+         datasets: [{label: "Units (kWh)", data: JSON.parse(document.getElementById("values").textContent), backgroundColor: "#0d6efd"}]},
+  options: {scales: {y: {beginAtZero: true}}}
+});
+</script>
+{% endif %}
+{% endblock %}

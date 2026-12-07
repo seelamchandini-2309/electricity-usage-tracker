@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Usage logs</h3><a class="btn btn-primary" href="{% url 'log_add' %}">Add usage log</a></div>
+<table class="table table-striped bg-white">
+  <tr><th>Date</th><th>Appliance</th><th>Hours</th><th>Units (kWh)</th><th></th></tr>
+  {% for l in object_list %}
+  <tr><td>{{ l.date }}</td><td>{{ l.appliance.name }}</td><td>{{ l.hours }}</td><td>{{ l.units|floatformat:2 }}</td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'log_edit' l.pk %}">Edit</a>
+    <a class="btn btn-sm btn-outline-danger" href="{% url 'log_delete' l.pk %}">Delete</a></td></tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">No logs yet. Add an appliance first, then log its usage.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

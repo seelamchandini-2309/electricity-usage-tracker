@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Appliances</h3><a class="btn btn-primary" href="{% url 'appliance_add' %}">Add appliance</a></div>
+<table class="table table-striped bg-white">
+  <tr><th>Name</th><th>Wattage</th><th></th></tr>
+  {% for a in object_list %}
+  <tr><td>{{ a.name }}</td><td>{{ a.wattage }} W</td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'appliance_edit' a.pk %}">Edit</a>
+    <a class="btn btn-sm btn-outline-danger" href="{% url 'appliance_delete' a.pk %}">Delete</a></td></tr>
+  {% empty %}<tr><td colspan="3" class="text-muted">No appliances yet. Add your first one.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
